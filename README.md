@@ -15,24 +15,24 @@
     <img src="https://img.shields.io/badge/Apple_iOS-敬请期待-8A867C?style=for-the-badge&logo=apple&logoColor=white" alt="Apple iOS 敬请期待" />
   </p>
   <p>
-    🌐 <strong>在线产品主页（GitHub Pages）</strong>：<a href="https://megalomanian.github.io/BegiNing-Home/">https://megalomanian.github.io/BegiNing-Home/</a>
+    <strong>在线产品主页（GitHub Pages）</strong>：<a href="https://megalomanian.github.io/BegiNing-Home/">https://megalomanian.github.io/BegiNing-Home/</a>
   </p>
 </div>
 
 ---
 
-## 🚀 全平台入口与下载导航
+## 全平台入口与下载导航
 
 | 平台终端 | 状态 | 访问 / 下载链接 | 适用说明 |
 |---|---|---|---|
-| 🖥️ **桌面网页端** | ✅ 已上线 | **[点击进入桌面网页端](https://course.20051004.xyz/?view=desktop)**<br>（自适应入口：<https://course.20051004.xyz>） | 适合电脑大屏浏览全景周课表、对比多口径申研 GPA、导出 UTF-8 BOM CSV 成绩单与检索选课目录 |
-| 📱 **移动网页端** | ✅ 已上线 | **[点击进入移动网页端](https://course.20051004.xyz/m)** | 手机浏览器免安装即开即用，完整适配单手触控、浅色/深色主题与 PWA 主屏快捷方式 |
-| 🤖 **Android 客户端** | ✅ `v1.0.0` 正式版 | **[国内/校内高速下载 Android APK](https://course.20051004.xyz/download/BegiNing-android.apk)**<br>（免代理直连 · [查看开源代码](https://github.com/Megalomanian/BegiNing-Android)） | 支持 Android 8.0+；Flutter 原生构建，1:1 复刻纸感视觉，离线课表/成绩快照秒开，令牌硬件级加密存储 |
-| 🍎 **Apple / iOS 客户端** | ⏳ **敬请期待** | *原生 iOS / iPadOS 版本筹备中（Coming Soon）* | 现阶段推荐 iPhone / iPad 用户使用 **Safari** 打开 [移动网页端](https://course.20051004.xyz/m)，点击底部 **「分享 → 添加到主屏幕」** 即可获得无地址栏的全屏原生级体验 |
+| **桌面网页端** | 已上线 | **[点击进入桌面网页端](https://course.20051004.xyz/?view=desktop)**<br>（自适应入口：<https://course.20051004.xyz>） | 适合电脑大屏浏览全景周课表、对比多口径申研 GPA、导出 UTF-8 BOM CSV 成绩单与检索选课目录 |
+| **移动网页端** | 已上线 | **[点击进入移动网页端](https://course.20051004.xyz/m)** | 手机浏览器免安装即开即用，完整适配单手触控、浅色/深色主题与 PWA 主屏快捷方式 |
+| **Android 客户端** | `v1.0.0` 正式版 | **[国内/校内高速下载 Android APK](https://course.20051004.xyz/download/BegiNing-android.apk)**<br>（免代理直连 · [查看开源代码](https://github.com/Megalomanian/BegiNing-Android)） | 支持 Android 8.0+；Flutter 原生构建，1:1 复刻纸感视觉，离线课表/成绩快照秒开，令牌硬件级加密存储 |
+| **Apple / iOS 客户端** | **敬请期待** | *原生 iOS / iPadOS 版本筹备中（Coming Soon）* | 现阶段推荐 iPhone / iPad 用户使用 **Safari** 打开 [移动网页端](https://course.20051004.xyz/m)，点击底部 **「分享 → 添加到主屏幕」** 即可获得无地址栏的全屏原生级体验 |
 
 ---
 
-## ✨ 为什么使用「欢迎宁来 · BegiNing」？
+## 核心特性与设计理念
 
 告别传统教务系统繁琐的多层嵌套 iframe、移动端无法缩放阅读、重修与通识选修手算容易出错的痛点：
 
@@ -51,7 +51,7 @@
 
 ---
 
-## 🖼️ 多端实机界面预览
+## 多端实机界面预览
 
 ### 1. 桌面网页端（Desktop Web）
 
@@ -79,7 +79,7 @@
 
 ---
 
-## 🔒 安全、合规与隐私承诺
+## 安全、合规与隐私承诺
 
 - **零自动打码 / 零绕过**：首次建立或重连教务源站会话均须人工输入图形验证码，不包含任何 OCR 或自动识别逻辑。
 - **零明文密码存储**：服务端仅使用 `Fernet` 加密会话 Cookie、加盐 `scrypt` 校验共享接入摘要、`SHA-256` 存储设备令牌哈希；Android 客户端通过系统级 **Android Keystore (`EncryptedSharedPreferences`)** 加密保存令牌，绝不落盘明文密码。
@@ -88,15 +88,15 @@
 
 ---
 
-## 🧩 开源仓库矩阵
+## 开源仓库矩阵
 
-- 🏠 **产品介绍与下载导航主页（本仓库）**：[Megalomanian/BegiNing-Home](https://github.com/Megalomanian/BegiNing-Home)
-- 🤖 **Android 原生客户端开源仓库（Flutter）**：[Megalomanian/BegiNing-Android](https://github.com/Megalomanian/BegiNing-Android)
-- ⚙️ **Go 单二进制服务端与双端 Web 开源仓库**：[Megalomanian/BegiNing](https://github.com/Megalomanian/BegiNing)
+- **产品介绍与下载导航主页（本仓库）**：[Megalomanian/BegiNing-Home](https://github.com/Megalomanian/BegiNing-Home)
+- **Android 原生客户端开源仓库（Flutter）**：[Megalomanian/BegiNing-Android](https://github.com/Megalomanian/BegiNing-Android)
+- **Go 单二进制服务端与双端 Web 开源仓库**：[Megalomanian/BegiNing](https://github.com/Megalomanian/BegiNing)
 
 ---
 
-## 👤 作者与开源协议
+## 作者与开源协议
 
 - **作者**：[VioLina](https://github.com/Megalomanian)
 - **开源协议**：[MIT License](LICENSE)
