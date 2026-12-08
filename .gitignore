@@ -1,0 +1,13 @@
+# Local environment & private deployment docs (NEVER commit!)
+AGENTS.local.md
+CLAUDE.local.md
+
+# OS, Editor & temporary preview files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.env
+*.tmp
+*.bak
+__pycache__/
