@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>欢迎宁来 · BegiNing — 宁夏大学多端轻量级教务数据看板</title>
+  <meta name="description" content="面向宁夏大学师生的轻量级多端教务数据看板：提供桌面网页端、移动网页端与原生 Android APK 下载，覆盖课表、考场、官方绩点、保研隐私排名、留学多口径 GPA 转换与通识选修自动核对。" />
+  <link rel="icon" type="image/png" href="assets/icon-192.png" />
+  <style>
+    :root {
+      --bg-canvas: #FAF9F5;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F2F0E8;
+      --bg-elevated: #F7F5EE;
+      --border: #E6E4DC;
+      --border-strong: #D5D2C8;
+      --text-primary: #141413;
+      --text-secondary: #57544D;
+      --text-muted: #8A867C;
+      --accent: #D97757;
+      --accent-hover: #C66545;
+      --accent-soft: rgba(217, 119, 87, 0.12);
+      --ok: #2E6B4E;
+      --ok-soft: rgba(46, 107, 78, 0.12);
+      --blue: #3D6B8E;
+      --blue-soft: rgba(61, 107, 142, 0.12);
+      --shadow-sm: 0 2px 10px rgba(20, 20, 19, 0.04);
+      --shadow-md: 0 12px 32px rgba(20, 20, 19, 0.07);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --font-serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", Georgia, "Times New Roman", serif;
+    }
+
+    [data-theme="dark"] {
+      --bg-canvas: #141413;
+      --bg-surface: #1C1B19;
+      --bg-subtle: #262522;
+      --bg-elevated: #22211E;
+      --border: #2E2D29;
+      --border-strong: #3D3B36;
+      --text-primary: #FAF9F5;
+      --text-secondary: #B8B5AC;
+      --text-muted: #858279;
+      --accent: #E08567;
+      --accent-hover: #EB967A;
+      --accent-soft: rgba(224, 133, 103, 0.16);
+      --ok: #5DAE86;
+      --ok-soft: rgba(93, 174, 134, 0.16);
+      --blue: #6FA3C9;
+      --blue-soft: rgba(111, 163, 201, 0.16);
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.24);
+      --shadow-md: 0 16px 40px rgba(0, 0, 0, 0.38);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: color-mix(in srgb, var(--bg-canvas) 86%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand img {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .brand-title {
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill-btn {
+      height: 34px;
+      padding: 0 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 56px 0 36px;
+      text-align: center;
+    }
+
+    .hero-icon {
+      width: 76px;
+      height: 76px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 18px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(30px, 5vw, 46px);
+      font-weight: 600;
+      line-height: 1.22;
+      margin-bottom: 14px;
+    }
+
+    .hero p.lead {
+      max-width: 680px;
+      margin: 0 auto;
+      font-size: clamp(15px, 2vw, 17.5px);
+      color: var(--text-secondary);
+    }
+
+    /* 4-Platform Download & Entry Grid */
+    .platforms-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin: 38px 0 56px;
+    }
+
+    @media (max-width: 980px) {
+      .platforms-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 580px) {
+      .platforms-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .plat-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .plat-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--border-strong);
+    }
+
+    .plat-card.featured {
+      border-color: var(--accent);
+      background: linear-gradient(180deg, var(--accent-soft) 0%, var(--bg-surface) 38%);
+    }
+
+    .plat-card.coming-soon {
+      background: var(--bg-elevated);
+      border-style: dashed;
+    }
+
+    .plat-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .plat-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+
+    .status-tag {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .tag-live {
+      background: var(--ok-soft);
+      color: var(--ok);
+    }
+
+    .tag-apk {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .tag-soon {
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    .plat-card h2 {
+      font-family: var(--font-serif);
+      font-size: 19px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .plat-desc {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      margin-bottom: 18px;
+    }
+
+    .plat-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      height: 42px;
+      padding: 0 16px;
+      border-radius: 11px;
+      font-size: 13.5px;
+      font-weight: 600;
+      transition: background 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #FFFFFF;
+      border: 1px solid var(--accent);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-outline {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      border: 1px solid var(--border-strong);
+    }
+
+    .btn-outline:hover {
+      background: var(--bg-subtle);
+    }
+
+    .btn-disabled {
+      background: var(--bg-subtle);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      cursor: default;
+    }
+
+    .sub-link {
+      font-size: 12px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .sub-link a {
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .sub-link a:hover {
+      text-decoration: underline;
+    }
+
+    /* Section Headings */
+    .section {
+      padding: 36px 0 48px;
+      border-top: 1px solid var(--border);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .section-head h2 {
+      font-family: var(--font-serif);
+      font-size: 26px;
+      font-weight: 600;
+    }
+
+    .section-head p {
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    /* Interactive Screenshot Switcher */
+    .seg-tabs {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: 11px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      gap: 3px;
+    }
+
+    .seg-tab {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .seg-tab.active {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .gallery-pane {
+      display: none;
+      gap: 18px;
+    }
+
+    .gallery-pane.active {
+      display: grid;
+    }
+
+    .gallery-desktop {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .gallery-mobile {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .gallery-android {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    @media (max-width: 860px) {
+      .gallery-desktop {
+        grid-template-columns: 1fr;
+      }
+      .gallery-mobile, .gallery-android {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 520px) {
+      .gallery-mobile, .gallery-android {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .shot-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .shot-card img {
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      display: block;
+    }
+
+    .shot-cap {
+      margin-top: 10px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      text-align: center;
+    }
+
+    /* Feature Bento Grid */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    @media (max-width: 860px) {
+      .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 560px) {
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .feat-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    .feat-card h3 {
+      font-family: var(--font-serif);
+      font-size: 17px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .feat-card p {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+    }
+
+    /* Repo Links Strip */
+    .repos-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    @media (max-width: 780px) {
+      .repos-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .repo-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      transition: border-color 0.15s ease;
+    }
+
+    .repo-card:hover {
+      border-color: var(--accent);
+    }
+
+    .repo-name {
+      font-weight: 700;
+      font-size: 14.5px;
+      color: var(--accent);
+    }
+
+    .repo-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 40px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    footer a {
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    footer a:hover {
+      color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#" class="brand">
+        <img src="assets/icon-192.png" alt="BegiNing" />
+        <span class="brand-title" data-zh="欢迎宁来 · BegiNing" data-en="BegiNing · NXU Portal">欢迎宁来 · BegiNing</span>
+      </a>
+      <div class="top-actions">
+        <button class="pill-btn" id="langBtn" type="button">EN</button>
+        <button class="pill-btn" id="themeBtn" type="button" data-zh="深色" data-en="Dark">深色</button>
+        <a class="pill-btn" href="https://github.com/Megalomanian/BegiNing-Home" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <img class="hero-icon" src="assets/icon-512.png" alt="欢迎宁来 BegiNing" />
+      <div>
+        <span class="hero-badge" data-zh="✦ 宁夏大学轻量级多端教务数据看板" data-en="✦ Lightweight Multi-Platform Academic Portal for NXU">✦ 宁夏大学轻量级多端教务数据看板</span>
+      </div>
+      <h1 data-zh="清爽查看课表、考场与成绩排名" data-en="Timetable, Exams, Grades & Privacy-First Ranking">清爽查看课表、考场与成绩排名</h1>
+      <p class="lead" data-zh="告别传统教务嵌套表格与手算学分烦恼。支持免验证码多端共享会话、SSE 实时流式同步、同专业保研隐私排名、海外申研多口径 GPA 转换与宁大通识选修自动核对。" data-en="Say goodbye to clunky legacy frames and manual credit math. Enjoy shared fast-attach sessions, real-time SSE streaming sync, privacy-isolated cohort ranking, multi-scale study-abroad GPA simulation, and elective credit auditing.">
+        告别传统教务嵌套表格与手算学分烦恼。支持免验证码多端共享会话、SSE 实时流式同步、同专业保研隐私排名、海外申研多口径 GPA 转换与宁大通识选修自动核对。
+      </p>
+
+      <div class="platforms-grid">
+        <!-- 1. Desktop Web -->
+        <article class="plat-card">
+          <div>
+            <div class="plat-top">
+              <div class="plat-icon">🖥️</div>
+              <span class="status-tag tag-live" data-zh="在线可用" data-en="Live Web">在线可用</span>
+            </div>
+            <h2 data-zh="桌面网页端" data-en="Desktop Web">桌面网页端</h2>
+            <p class="plat-desc" data-zh="适合电脑大屏全景浏览周课表、对比留学多口径成绩单、导出 CSV 与检索通识选课目录。" data-en="Full-screen weekly matrix, study-abroad GPA simulator, UTF-8 CSV export, and elective catalog search.">
+              适合电脑大屏全景浏览周课表、对比留学多口径成绩单、导出 CSV 与检索通识选课目录。
+            </p>
+          </div>
+          <div class="plat-actions">
+            <a class="btn btn-outline" href="https://course.20051004.xyz/?view=desktop" target="_blank" rel="noopener" data-zh="打开桌面网页端 →" data-en="Open Desktop Web →">打开桌面网页端 →</a>
+            <div class="sub-link">course.20051004.xyz</div>
+          </div>
+        </article>
+
+        <!-- 2. Mobile Web -->
+        <article class="plat-card">
+          <div>
+            <div class="plat-top">
+              <div class="plat-icon">📱</div>
+              <span class="status-tag tag-live" data-zh="即开即用" data-en="Mobile PWA">即开即用</span>
+            </div>
+            <h2 data-zh="移动网页端" data-en="Mobile Web">移动网页端</h2>
+            <p class="plat-desc" data-zh="手机浏览器免安装即开即用，专为单手触控优化的暖色卡片与底部抽屉交互，支持添加到主屏幕。" data-en="Zero-install mobile web view crafted for thumb navigation, bottom sheets, and Home Screen PWA.">
+              手机浏览器免安装即开即用，专为单手触控优化的暖色卡片与底部抽屉交互，支持添加到主屏幕。
+            </p>
+          </div>
+          <div class="plat-actions">
+            <a class="btn btn-outline" href="https://course.20051004.xyz/m" target="_blank" rel="noopener" data-zh="打开移动网页端 →" data-en="Open Mobile Web →">打开移动网页端 →</a>
+            <div class="sub-link">course.20051004.xyz/m</div>
+          </div>
+        </article>
+
+        <!-- 3. Android APK -->
+        <article class="plat-card featured">
+          <div>
+            <div class="plat-top">
+              <div class="plat-icon">🤖</div>
+              <span class="status-tag tag-apk">APK v1.0.0</span>
+            </div>
+            <h2 data-zh="Android 客户端" data-en="Android App">Android 客户端</h2>
+            <p class="plat-desc" data-zh="Flutter 原生构建，1:1 复刻纸感视觉，离线课表与成绩快照无网秒开，令牌经 Keystore 硬件级加密。" data-en="Native Flutter build with 1:1 warm aesthetics, instant offline timetable/grades cache, and Keystore security.">
+              Flutter 原生构建，1:1 复刻纸感视觉，离线课表与成绩快照无网秒开，令牌经 Keystore 硬件级加密。
+            </p>
+          </div>
+          <div class="plat-actions">
+            <a class="btn btn-primary" href="https://github.com/Megalomanian/BegiNing-Android/releases/latest/download/BegiNing-v1.0.0-android.apk" data-zh="⬇ 下载 Android APK" data-en="⬇ Download Android APK">⬇ 下载 Android APK</a>
+            <div class="sub-link">
+              Android 8.0+ · <a href="https://github.com/Megalomanian/BegiNing-Android" target="_blank" rel="noopener" data-zh="查看开源代码 ↗" data-en="Source Code ↗">查看开源代码 ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4. Apple / iOS Coming Soon -->
+        <article class="plat-card coming-soon">
+          <div>
+            <div class="plat-top">
+              <div class="plat-icon">🍎</div>
+              <span class="status-tag tag-soon" data-zh="敬请期待" data-en="Coming Soon">敬请期待</span>
+            </div>
+            <h2 data-zh="Apple / iOS 客户端" data-en="Apple / iOS App">Apple / iOS 客户端</h2>
+            <p class="plat-desc" data-zh="iPhone / iPad 原生客户端筹备推进中。现阶段推荐 Safari 打开移动网页端，点击「分享 → 添加到主屏幕」全屏使用。" data-en="Native iOS/iPadOS build is on the roadmap. Today, open Mobile Web in Safari and tap 'Share → Add to Home Screen'.">
+              iPhone / iPad 原生客户端筹备推进中。现阶段推荐 Safari 打开移动网页端，点击「分享 → 添加到主屏幕」全屏使用。
+            </p>
+          </div>
+          <div class="plat-actions">
+            <span class="btn btn-disabled" data-zh=" iOS 客户端 · 敬请期待" data-en=" iOS App · Coming Soon"> iOS 客户端 · 敬请期待</span>
+            <div class="sub-link">
+              <a href="https://course.20051004.xyz/m" target="_blank" rel="noopener" data-zh="Safari 先行体验 PWA →" data-en="Use Safari PWA Now →">Safari 先行体验 PWA →</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Multi-platform Screenshots -->
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <h2 data-zh="多端界面预览" data-en="Multi-Platform Interface Preview">多端界面预览</h2>
+          <p data-zh="桌面端、移动网页端与原生 Android 客户端保持统一暖色纸感语言与数据口径" data-en="Consistent warm paper aesthetics and academic metrics across Desktop, Mobile Web, and Android">桌面端、移动网页端与原生 Android 客户端保持统一暖色纸感语言与数据口径</p>
+        </div>
+        <div class="seg-tabs" role="tablist">
+          <button class="seg-tab active" type="button" data-target="pane-android" data-zh="Android 原生端" data-en="Android APK">Android 原生端</button>
+          <button class="seg-tab" type="button" data-target="pane-mobile" data-zh="移动网页端" data-en="Mobile Web">移动网页端</button>
+          <button class="seg-tab" type="button" data-target="pane-desktop" data-zh="桌面网页端" data-en="Desktop Web">桌面网页端</button>
+        </div>
+      </div>
+
+      <div id="pane-android" class="gallery-pane gallery-android active">
+        <div class="shot-card">
+          <img src="assets/shots/android-overview-light.png" alt="Android Overview Light" loading="lazy" />
+          <div class="shot-cap" data-zh="数据看板（暖色纸感浅色）" data-en="Overview (Warm Light)">数据看板（暖色纸感浅色）</div>
+        </div>
+        <div class="shot-card">
+          <img src="assets/shots/android-overview-dark.png" alt="Android Overview Dark" loading="lazy" />
+          <div class="shot-cap" data-zh="数据看板（曜石深色）" data-en="Overview (Obsidian Dark)">数据看板（曜石深色）</div>
+        </div>
+        <div class="shot-card">
+          <img src="assets/shots/android-baoyan.png" alt="Android Baoyan Rank" loading="lazy" />
+          <div class="shot-cap" data-zh="同专业保研排名与前 30% 刻度" data-en="Privacy-Isolated Baoyan Rank">同专业保研排名与前 30% 刻度</div>
+        </div>
+        <div class="shot-card">
+          <img src="assets/shots/android-electives.png" alt="Android Electives Audit" loading="lazy" />
+          <div class="shot-cap" data-zh="宁大通识选修第 3 位高亮核对" data-en="NXU Elective Module Audit">宁大通识选修第 3 位高亮核对</div>
+        </div>
+      </div>
+
+      <div id="pane-mobile" class="gallery-pane gallery-mobile">
+        <div class="shot-card">
+          <img src="assets/shots/m-overview-synced.png" alt="Mobile Web Overview" loading="lazy" />
+          <div class="shot-cap" data-zh="移动网页端 · 数据看板" data-en="Mobile Web · Overview">移动网页端 · 数据看板</div>
+        </div>
+        <div class="shot-card">
+          <img src="assets/shots/m-timetable-w14.png" alt="Mobile Web Timetable" loading="lazy" />
+          <div class="shot-cap" data-zh="移动网页端 · 校历周课表" data-en="Mobile Web · Weekly Timetable">移动网页端 · 校历周课表</div>
+        </div>
+        <div class="shot-card">
+          <img src="assets/shots/m-grades-top.png" alt="Mobile Web Grades" loading="lazy" />
+          <div class="shot-cap" data-zh="移动网页端 · 四合一成绩面板" data-en="Mobile Web · 4-in-1 Grades Hub">移动网页端 · 四合一成绩面板</div>
+        </div>
+      </div>
+
+      <div id="pane-desktop" class="gallery-pane gallery-desktop">
+        <div class="shot-card">
+          <img src="assets/shots/desktop-overview-synced.png" alt="Desktop Overview" loading="lazy" />
+          <div class="shot-cap" data-zh="桌面网页端 · 全景数据看板" data-en="Desktop Web · Panorama Overview">桌面网页端 · 全景数据看板</div>
+        </div>
+        <div class="shot-card">
+          <img src="assets/shots/desktop-timetable-light.png" alt="Desktop Timetable" loading="lazy" />
+          <div class="shot-cap" data-zh="桌面网页端 · 校历教学周课表" data-en="Desktop Web · Semester Timetable">桌面网页端 · 校历教学周课表</div>
+        </div>
+        <div class="shot-card">
+          <img src="assets/shots/desktop-baoyan.png" alt="Desktop Baoyan" loading="lazy" />
+          <div class="shot-cap" data-zh="桌面网页端 · 保研学业折算与排名" data-en="Desktop Web · Cohort Rank & Core Avg">桌面网页端 · 保研学业折算与排名</div>
+        </div>
+        <div class="shot-card">
+          <img src="assets/shots/desktop-abroad-default.png" alt="Desktop Study Abroad" loading="lazy" />
+          <div class="shot-cap" data-zh="桌面网页端 · 海外申研多口径取高转换" data-en="Desktop Web · Study Abroad GPA Simulator">桌面网页端 · 海外申研多口径取高转换</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Features -->
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <h2 data-zh="核心能力" data-en="Core Capabilities">核心能力</h2>
+          <p data-zh="紧贴宁夏大学教务规则定制，只读零侵入" data-en="Tailored for Ningxia University academic rules, read-only and non-intrusive">紧贴宁夏大学教务规则定制，只读零侵入</p>
+        </div>
+      </div>
+      <div class="features-grid">
+        <div class="feat-card">
+          <h3 data-zh="⚡ 免密共享会话 + SSE 同步" data-en="⚡ Shared Session & SSE Sync">⚡ 免密共享会话 + SSE 同步</h3>
+          <p data-zh="同账号多端登录自动检测活跃上游会话，免重复输验证码接入；SSE 流式进度条即时展示抓取阶段。" data-en="Attach additional devices without re-typing CAPTCHAs while an upstream session is alive, with real-time SSE progress.">同账号多端登录自动检测活跃上游会话，免重复输验证码接入；SSE 流式进度条即时展示抓取阶段。</p>
+        </div>
+        <div class="feat-card">
+          <h3 data-zh="📅 校历周/日双视图课表" data-en="📅 Week & Day Timetables">📅 校历周/日双视图课表</h3>
+          <p data-zh="自动定位当前教学周，完整解析理论课与实验课排课节次、教室及教师；Android 端离线秒开。" data-en="Auto-detects current teaching week with full lab and lecture parsing, plus instant offline access on Android.">自动定位当前教学周，完整解析理论课与实验课排课节次、教室及教师；Android 端离线秒开。</p>
+        </div>
+        <div class="feat-card">
+          <h3 data-zh="📊 官方绩点与平时/期末明细" data-en="📊 Official GPA & Breakdown">📊 官方绩点与平时/期末明细</h3>
+          <p data-zh="直观呈现学期 GPA 与均分双曲线走势，支持节点筛选及点击查看平时、实验、期末分项成绩。" data-en="Interactive dual-curve semester trend chart with one-tap component breakdown for coursework, lab, and final scores.">直观呈现学期 GPA 与均分双曲线走势，支持节点筛选及点击查看平时、实验、期末分项成绩。</p>
+        </div>
+        <div class="feat-card">
+          <h3 data-zh="🎓 同专业隔离保研隐私排名" data-en="🎓 Privacy-First Cohort Rank">🎓 同专业隔离保研隐私排名</h3>
+          <p data-zh="严格按年级·专业·方向隔离竞争池，自动剔除公选课与重修取高核算 ×92% 学业分，仅返回本人名次。" data-en="Cohort-isolated core weighted average ×92% calculation returning only your own rank integer—never peers' data.">严格按年级·专业·方向隔离竞争池，自动剔除公选课与重修取高核算 ×92% 学业分，仅返回本人名次。</p>
+        </div>
+        <div class="feat-card">
+          <h3 data-zh="🌍 留学申研多口径取高引擎" data-en="🌍 Study-Abroad GPA Engine">🌍 留学申研多口径取高引擎</h3>
+          <p data-zh="同步计算 WES、改进 4.0、北大 4.0、标准 4.0 与百分制均分，支持 4 项模拟过滤开关与 CSV 导出。" data-en="Simulates WES, Improved 4.0, PKU 4.0, and Standard 4.0 side-by-side with 4 filter toggles and UTF-8 CSV export.">同步计算 WES、改进 4.0、北大 4.0、标准 4.0 与百分制均分，支持 4 项模拟过滤开关与 CSV 导出。</p>
+        </div>
+        <div class="feat-card">
+          <h3 data-zh="🧭 通识选修第 3 位自动核对" data-en="🧭 Elective Module Auditor">🧭 通识选修第 3 位自动核对</h3>
+          <p data-zh="按宁大通识课代码第 3 位（1/2/3）自动核对理工农与人文艺术跨模块达标进度，内嵌 2025–2026 目录。" data-en="Audits NXU general elective modules by 3rd course-code digit (1/2/3) with an embedded 2025–2026 course catalog.">按宁大通识课代码第 3 位（1/2/3）自动核对理工农与人文艺术跨模块达标进度，内嵌 2025–2026 目录。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Open Source Ecosystem -->
+    <section class="section">
+      <div class="section-head">
+        <div>
+          <h2 data-zh="开源代码与安全透明" data-en="Open-Source & Security Transparency">开源代码与安全透明</h2>
+          <p data-zh="全栈代码基于 MIT 协议开源，零自动打码、零明文密码落盘、最小权限设计" data-en="MIT-licensed across backend and native client—zero CAPTCHA bypass, zero plaintext passwords, minimal permissions">全栈代码基于 MIT 协议开源，零自动打码、零明文密码落盘、最小权限设计</p>
+        </div>
+      </div>
+      <div class="repos-grid">
+        <a class="repo-card" href="https://github.com/Megalomanian/BegiNing-Home" target="_blank" rel="noopener">
+          <div class="repo-name">Megalomanian/BegiNing-Home ↗</div>
+          <div class="repo-desc" data-zh="产品导览主页与多端下载导航仓库（当前页面）" data-en="Product showcase, documentation, and multi-platform download hub">产品导览主页与多端下载导航仓库（当前页面）</div>
+        </a>
+        <a class="repo-card" href="https://github.com/Megalomanian/BegiNing-Android" target="_blank" rel="noopener">
+          <div class="repo-name">Megalomanian/BegiNing-Android ↗</div>
+          <div class="repo-desc" data-zh="Flutter 原生 Android 客户端源码、安全审计脚本与 APK Releases" data-en="Flutter native Android open-source repository, security audit CLI, and APK releases">Flutter 原生 Android 客户端源码、安全审计脚本与 APK Releases</div>
+        </a>
+        <a class="repo-card" href="https://github.com/Megalomanian/BegiNing" target="_blank" rel="noopener">
+          <div class="repo-name">Megalomanian/BegiNing ↗</div>
+          <div class="repo-desc" data-zh="Go 高并发单二进制教务网关、共享会话池与桌面/移动 Web 源码" data-en="Go single-binary backend server, session actor pool, and Desktop/Mobile web views">Go 高并发单二进制教务网关、共享会话池与桌面/移动 Web 源码</div>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>
+        <strong>欢迎宁来 · BegiNing</strong> · MIT License ·
+        <span data-zh="作者" data-en="Created by">作者</span>
+        <a href="https://github.com/Megalomanian" target="_blank" rel="noopener">VioLina (@Megalomanian)</a>
+      </p>
+      <p style="margin-top: 6px; font-size: 12px;">
+        <span data-zh="非宁夏大学官方出品；学分认定与成绩证明请以宁夏大学教务处官方系统为准。" data-en="Independent student-built tool; always refer to the official NXU Academic Affairs Office for formal transcripts.">非宁夏大学官方出品；学分认定与成绩证明请以宁夏大学教务处官方系统为准。</span>
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const html = document.documentElement;
+      const themeBtn = document.getElementById('themeBtn');
+      const langBtn = document.getElementById('langBtn');
+      let lang = localStorage.getItem('begining_home_lang') === 'en' ? 'en' : 'zh';
+      let theme = localStorage.getItem('begining_home_theme') ||
+        (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+
+      function applyState() {
+        html.setAttribute('data-theme', theme);
+        html.setAttribute('lang', lang === 'en' ? 'en' : 'zh-CN');
+        langBtn.textContent = lang === 'en' ? '中文' : 'EN';
+        themeBtn.textContent = theme === 'dark'
+          ? (lang === 'en' ? 'Light' : '浅色')
+          : (lang === 'en' ? 'Dark' : '深色');
+        document.querySelectorAll('[data-zh][data-en]').forEach((el) => {
+          el.textContent = el.getAttribute(lang === 'en' ? 'data-en' : 'data-zh');
+        });
+      }
+
+      themeBtn.addEventListener('click', () => {
+        theme = theme === 'dark' ? 'light' : 'dark';
+        localStorage.setItem('begining_home_theme', theme);
+        applyState();
+      });
+
+      langBtn.addEventListener('click', () => {
+        lang = lang === 'en' ? 'zh' : 'en';
+        localStorage.setItem('begining_home_lang', lang);
+        applyState();
+      });
+
+      document.querySelectorAll('.seg-tab').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-target');
+          document.querySelectorAll('.seg-tab').forEach((b) => b.classList.toggle('active', b === btn));
+          document.querySelectorAll('.gallery-pane').forEach((p) => p.classList.toggle('active', p.id === target));
+        });
+      });
+
+      applyState();
+    })();
+  </script>
+</body>
+</html>
