@@ -564,6 +564,100 @@
     footer a:hover {
       color: var(--accent);
     }
+
+    /* Backend-Driven Promotion Modal */
+    .hidden {
+      display: none !important;
+    }
+
+    .promo-pill {
+      border-color: rgba(217, 119, 87, 0.42);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .promo-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(20, 20, 19, 0.48);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .promo-card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px 22px 18px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .promo-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .promo-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .promo-title {
+      font-family: var(--font-serif);
+      font-size: 21px;
+      font-weight: 600;
+      line-height: 1.32;
+      margin-bottom: 10px;
+    }
+
+    .promo-img {
+      margin-bottom: 12px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--bg-subtle);
+    }
+
+    .promo-img img {
+      display: block;
+      width: 100%;
+      max-height: 200px;
+      object-fit: cover;
+    }
+
+    .promo-body {
+      font-size: 14px;
+      line-height: 1.65;
+      color: var(--text-secondary);
+      margin-bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .promo-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+    }
   </style>
 </head>
 <body>
@@ -574,6 +668,7 @@
         <span class="brand-title" data-zh="欢迎宁来 · BegiNing" data-en="BegiNing · NXU Portal">欢迎宁来 · BegiNing</span>
       </a>
       <div class="top-actions">
+        <button class="pill-btn promo-pill hidden" id="homePromoBtn" type="button">✦ <span id="homePromoBtnText">公告</span></button>
         <button class="pill-btn" id="langBtn" type="button">EN</button>
         <button class="pill-btn" id="themeBtn" type="button" data-zh="深色" data-en="Dark">深色</button>
         <a class="pill-btn" href="https://github.com/Megalomanian/BegiNing-Home" target="_blank" rel="noopener">GitHub ↗</a>
@@ -642,9 +737,9 @@
             </p>
           </div>
           <div class="plat-actions">
-            <a class="btn btn-primary" href="https://github.com/Megalomanian/BegiNing-Android/releases/latest/download/BegiNing-v1.0.0-android.apk" data-zh="⬇ 下载 Android APK" data-en="⬇ Download Android APK">⬇ 下载 Android APK</a>
+            <a class="btn btn-primary" href="https://course.20051004.xyz/download/BegiNing-android.apk" data-zh="⬇ 国内高速下载 APK" data-en="⬇ Direct Download APK">⬇ 国内高速下载 APK</a>
             <div class="sub-link">
-              Android 8.0+ · <a href="https://github.com/Megalomanian/BegiNing-Android" target="_blank" rel="noopener" data-zh="查看开源代码 ↗" data-en="Source Code ↗">查看开源代码 ↗</a>
+              <span data-zh="免代理直连" data-en="Mainland Direct">免代理直连</span> · <a href="https://github.com/Megalomanian/BegiNing-Android" target="_blank" rel="noopener" data-zh="开源代码 ↗" data-en="Source Code ↗">开源代码 ↗</a>
             </div>
           </div>
         </article>
@@ -813,14 +908,101 @@
     </div>
   </footer>
 
+  <!-- Backend-Driven Campus Service Promotion Modal -->
+  <div id="homePromoBackdrop" class="promo-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="homePromoTitle">
+    <div class="promo-card">
+      <div class="promo-top">
+        <span id="homePromoBadge" class="promo-badge hidden"></span>
+        <button id="homePromoClose" class="pill-btn" style="margin-left:auto; padding:0 10px;" type="button" aria-label="Close">✕</button>
+      </div>
+      <h3 id="homePromoTitle" class="promo-title">—</h3>
+      <div id="homePromoImgWrap" class="promo-img hidden">
+        <img id="homePromoImg" alt="" loading="lazy" />
+      </div>
+      <div id="homePromoBody" class="promo-body"></div>
+      <div class="promo-actions">
+        <button id="homePromoDismiss" class="btn btn-outline" type="button">我知道了</button>
+        <a id="homePromoCta" class="btn btn-primary hidden" href="#" target="_blank" rel="noopener noreferrer">立即前往 →</a>
+      </div>
+    </div>
+  </div>
+
   <script>
     (function () {
+      const BACKEND_ORIGIN = 'https://course.20051004.xyz';
       const html = document.documentElement;
       const themeBtn = document.getElementById('themeBtn');
       const langBtn = document.getElementById('langBtn');
+      let activePromo = null;
       let lang = localStorage.getItem('begining_home_lang') === 'en' ? 'en' : 'zh';
       let theme = localStorage.getItem('begining_home_theme') ||
         (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+
+      function resolveSafeUrl(raw) {
+        const s = (raw || '').trim();
+        if (!s) return '';
+        if (s.startsWith('/') && !s.startsWith('//')) return BACKEND_ORIGIN + s;
+        if (/^https:\/\//i.test(s)) return s;
+        return '';
+      }
+
+      function renderPromo(ann) {
+        if (!ann) return;
+        const isEn = lang === 'en';
+        const badge = (isEn && ann.badge_en) || ann.badge_zh || '';
+        const title = (isEn && ann.title_en) || ann.title_zh || '';
+        const body = (isEn && ann.body_en) || ann.body_zh || '';
+        const ctaLabel = (isEn && ann.cta_label_en) || ann.cta_label_zh || (isEn ? 'Open →' : '立即前往 →');
+        const dismissLabel = (isEn && ann.dismiss_label_en) || ann.dismiss_label_zh || (isEn ? 'Got it' : '我知道了');
+
+        document.getElementById('homePromoBtnText').textContent = badge || (isEn ? 'Notice' : '公告');
+        const badgeEl = document.getElementById('homePromoBadge');
+        if (badge) {
+          badgeEl.textContent = '✦ ' + badge;
+          badgeEl.classList.remove('hidden');
+        } else {
+          badgeEl.classList.add('hidden');
+        }
+        document.getElementById('homePromoTitle').textContent = title;
+
+        const imgUrl = resolveSafeUrl(ann.image_url);
+        const imgWrap = document.getElementById('homePromoImgWrap');
+        const imgEl = document.getElementById('homePromoImg');
+        if (imgUrl) {
+          imgEl.src = imgUrl;
+          imgWrap.classList.remove('hidden');
+        } else {
+          imgEl.removeAttribute('src');
+          imgWrap.classList.add('hidden');
+        }
+
+        const bodyBox = document.getElementById('homePromoBody');
+        bodyBox.textContent = '';
+        String(body).split(/\r?\n/).map((x) => x.trim()).filter(Boolean).forEach((line) => {
+          const p = document.createElement('p');
+          p.textContent = line;
+          bodyBox.appendChild(p);
+        });
+
+        document.getElementById('homePromoDismiss').textContent = dismissLabel;
+        const ctaUrl = resolveSafeUrl(ann.cta_url);
+        const ctaBtn = document.getElementById('homePromoCta');
+        if (ctaUrl) {
+          ctaBtn.href = ctaUrl;
+          ctaBtn.textContent = ctaLabel;
+          ctaBtn.classList.remove('hidden');
+        } else {
+          ctaBtn.removeAttribute('href');
+          ctaBtn.classList.add('hidden');
+        }
+      }
+
+      function closePromo(markSeen) {
+        document.getElementById('homePromoBackdrop').classList.add('hidden');
+        if (markSeen && activePromo && activePromo.id && activePromo.show_once !== false) {
+          try { localStorage.setItem('nxu_promo_seen_' + activePromo.id, '1'); } catch (e) {}
+        }
+      }
 
       function applyState() {
         html.setAttribute('data-theme', theme);
@@ -832,6 +1014,7 @@
         document.querySelectorAll('[data-zh][data-en]').forEach((el) => {
           el.textContent = el.getAttribute(lang === 'en' ? 'data-en' : 'data-zh');
         });
+        if (activePromo) renderPromo(activePromo);
       }
 
       themeBtn.addEventListener('click', () => {
@@ -854,7 +1037,34 @@
         });
       });
 
+      document.getElementById('homePromoBtn').addEventListener('click', () => {
+        if (activePromo) {
+          renderPromo(activePromo);
+          document.getElementById('homePromoBackdrop').classList.remove('hidden');
+        }
+      });
+      document.getElementById('homePromoClose').addEventListener('click', () => closePromo(true));
+      document.getElementById('homePromoDismiss').addEventListener('click', () => closePromo(true));
+      document.getElementById('homePromoCta').addEventListener('click', () => closePromo(true));
+      document.getElementById('homePromoBackdrop').addEventListener('click', (e) => {
+        if (e.target.id === 'homePromoBackdrop') closePromo(true);
+      });
+
       applyState();
+
+      fetch(BACKEND_ORIGIN + '/api/announcement', { cache: 'no-store' })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((d) => {
+          const ann = d && d.announcement;
+          if (!ann || !ann.enabled || (!ann.title_zh && !ann.body_zh)) return;
+          activePromo = ann;
+          renderPromo(ann);
+          document.getElementById('homePromoBtn').classList.remove('hidden');
+          if (!ann.show_on_login) return;
+          if (ann.show_once !== false && ann.id && localStorage.getItem('nxu_promo_seen_' + ann.id) === '1') return;
+          document.getElementById('homePromoBackdrop').classList.remove('hidden');
+        })
+        .catch(() => {});
     })();
   </script>
 </body>

@@ -9,8 +9,8 @@
     <a href="https://course.20051004.xyz/m">
       <img src="https://img.shields.io/badge/移动网页端-即开即用-2E6B4E?style=for-the-badge&logo=safari&logoColor=white" alt="移动网页端" />
     </a>
-    <a href="https://github.com/Megalomanian/BegiNing-Android/releases/latest/download/BegiNing-v1.0.0-android.apk">
-      <img src="https://img.shields.io/badge/Android_APK-v1.0.0_下载-D97757?style=for-the-badge&logo=android&logoColor=white" alt="下载 Android APK" />
+    <a href="https://course.20051004.xyz/download/BegiNing-android.apk">
+      <img src="https://img.shields.io/badge/Android_APK-国内高速直链下载-D97757?style=for-the-badge&logo=android&logoColor=white" alt="下载 Android APK" />
     </a>
     <img src="https://img.shields.io/badge/Apple_iOS-敬请期待-8A867C?style=for-the-badge&logo=apple&logoColor=white" alt="Apple iOS 敬请期待" />
   </p>
@@ -27,7 +27,7 @@
 |---|---|---|---|
 | 🖥️ **桌面网页端** | ✅ 已上线 | **[点击进入桌面网页端](https://course.20051004.xyz/?view=desktop)**<br>（自适应入口：<https://course.20051004.xyz>） | 适合电脑大屏浏览全景周课表、对比多口径申研 GPA、导出 UTF-8 BOM CSV 成绩单与检索选课目录 |
 | 📱 **移动网页端** | ✅ 已上线 | **[点击进入移动网页端](https://course.20051004.xyz/m)** | 手机浏览器免安装即开即用，完整适配单手触控、浅色/深色主题与 PWA 主屏快捷方式 |
-| 🤖 **Android 客户端** | ✅ `v1.0.0` 正式版 | **[直接下载 Android APK (v1.0.0)](https://github.com/Megalomanian/BegiNing-Android/releases/latest/download/BegiNing-v1.0.0-android.apk)**<br>（[Release 版本页](https://github.com/Megalomanian/BegiNing-Android/releases/latest) · [开源代码](https://github.com/Megalomanian/BegiNing-Android)） | 支持 Android 8.0+；Flutter 原生构建，1:1 复刻纸感视觉，离线课表/成绩快照秒开，令牌硬件级加密存储 |
+| 🤖 **Android 客户端** | ✅ `v1.0.0` 正式版 | **[国内/校内高速下载 Android APK](https://course.20051004.xyz/download/BegiNing-android.apk)**<br>（免代理直连 · [查看开源代码](https://github.com/Megalomanian/BegiNing-Android)） | 支持 Android 8.0+；Flutter 原生构建，1:1 复刻纸感视觉，离线课表/成绩快照秒开，令牌硬件级加密存储 |
 | 🍎 **Apple / iOS 客户端** | ⏳ **敬请期待** | *原生 iOS / iPadOS 版本筹备中（Coming Soon）* | 现阶段推荐 iPhone / iPad 用户使用 **Safari** 打开 [移动网页端](https://course.20051004.xyz/m)，点击底部 **「分享 → 添加到主屏幕」** 即可获得无地址栏的全屏原生级体验 |
 
 ---
